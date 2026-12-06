@@ -6,7 +6,6 @@ using static Expr.Core.Parsing.GrammarSymbols;
 
 public sealed class Parser : IParser
 {
-    
     public const int MaxTokens = 500;
 
     public ParseNode Parse(IReadOnlyList<Token> tokens)

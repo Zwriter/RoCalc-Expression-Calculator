@@ -9,7 +9,7 @@ public class EvaluationSpecTests
 {
     private readonly ExpressionAnalyzer _analyzer = new();
 
-    [Theory(Skip = Pending.A03)]
+    [Theory]
     [MemberData(nameof(SpecCases.Valid), MemberType = typeof(SpecCases))]
     public void ValidExpression_HasTheExpectedValue(string text, decimal expected)
     {
@@ -19,7 +19,7 @@ public class EvaluationSpecTests
         analysis.Evaluation!.Value.ShouldBe(expected);
     }
 
-    [Theory(Skip = Pending.A03)]
+    [Theory]
     [MemberData(nameof(SpecCases.Invalid), MemberType = typeof(SpecCases))]
     public void InvalidInput_ReportsKindAndPosition(string text, ErrorKind kind, int? position)
     {
@@ -30,7 +30,7 @@ public class EvaluationSpecTests
         analysis.Error.Position.ShouldBe(position);
     }
 
-    [Fact(Skip = Pending.A03)]
+    [Fact]
     public void EveryNodeWithAValue_IsListedInPostorder()
     {
         var analysis = _analyzer.Analyze("2 + 3 * 4");
