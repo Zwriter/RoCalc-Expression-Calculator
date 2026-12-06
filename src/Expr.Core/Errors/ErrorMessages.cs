@@ -18,6 +18,7 @@ public static class ErrorMessages
         ErrorKind.MissingClosingParen => $"Lipsește «)» pentru paranteza deschisă la poziția {relatedPosition}",
         ErrorKind.DivisionByZero => "Împărțire la zero",
         ErrorKind.Overflow => "Depășire: numărul este prea mare",
+        ErrorKind.NonIntegerExponent => "Exponentul trebuie să fie un număr întreg",
         ErrorKind.TooLong => $"Expresia este prea lungă: cel mult {Parser.MaxTokens} de numere, operatori și paranteze",
         ErrorKind.TooManyOperators => "Modul ambiguu acceptă cel mult 4 operatori",
         ErrorKind.ParenthesesNotAllowed => "Gramatica ambiguă nu conține paranteze",

@@ -60,21 +60,37 @@ public sealed class Parser : IParser
             return left;
         }
 
+        /// <summary>F → ( E ) | n | - F | ( E ) ^ F | n ^ F. Recursing on the right makes "^" right-associative.</summary>
         private ParseNode ParseF()
         {
+            if (Current.Kind == TokenKind.Minus)
+            {
+                var minus = Take();
+                return ParseNode.Nonterminal(Factor, minus, ParseF());
+            }
+
+            var children = new List<ParseNode>(5);
             switch (Current.Kind)
             {
                 case TokenKind.Number:
-                    return ParseNode.Nonterminal(Factor, Take());
+                    children.Add(Take());
+                    break;
                 case TokenKind.LParen:
                     var open = Take();
-                    var inner = ParseE();
-                    return ParseNode.Nonterminal(Factor, open, inner, TakeClosing(open));
+                    children.AddRange([open, ParseE(), TakeClosing(open)]);
+                    break;
                 case TokenKind.End:
                     throw new ParseError(ErrorKind.ExpectedOperand, Current.Position);
                 default:
                     throw new ParseError(ErrorKind.ExpectedOperand, Current.Position, Current.Text);
             }
+
+            if (Current.Kind == TokenKind.Caret)
+            {
+                children.AddRange([Take(), ParseF()]);
+            }
+
+            return ParseNode.Nonterminal(Factor, [.. children]);
         }
 
         private ParseNode TakeClosing(ParseNode open) => Current.Kind switch

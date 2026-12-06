@@ -5,7 +5,7 @@ namespace Expr.Core.Parsing;
 /// <code>
 /// E → E + T | E - T | T
 /// T → T * F | T / F | F
-/// F → ( E ) | n
+/// F → ( E ) | n | - F | ( E ) ^ F | n ^ F
 /// </code>
 /// Terminals use their own text as the symbol ("+", "(", ...), except numbers, which use <see cref="Number"/>.
 /// </summary>

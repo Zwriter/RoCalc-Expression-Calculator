@@ -15,6 +15,17 @@ public static class SpecCases
         { "2 * (3 + 4) * 5", 70m },
         { "((7))", 7m },
         { "42", 42m },             // E ⇒ T ⇒ F ⇒ n
+
+        // Bonus BX-01 / BX-02.
+        { "2 ^ 3 ^ 2", 512m },     // right associativity
+        { "-2 ^ 2", -4m },         // ^ binds tighter than unary minus
+        { "2 ^ -1", 0.5m },
+        { "(1 + 1) ^ 3", 8m },
+        { "2 * 3 ^ 2", 18m },      // ^ binds tighter than *
+        { "-(1 + 2)", -3m },
+        { "2 - -3", 5m },
+        { "0.1 + 0.2", 0.3m },     // decimal, not binary floating point
+        { "3.5 * 2", 7m },
     };
 
     /// <summary>Invalid inputs: expected error kind and 1-based position (null when there is none).</summary>
@@ -28,6 +39,13 @@ public static class SpecCases
         { "5 / 0", ErrorKind.DivisionByZero, 3 },          // the "/" token
         { "", ErrorKind.EmptyInput, null },
         { "   ", ErrorKind.EmptyInput, null },
+
+        // Bonus BX-01 / BX-02.
+        { "2 ^ 0.5", ErrorKind.NonIntegerExponent, 3 },
+        { "0 ^ -1", ErrorKind.DivisionByZero, 3 },
+        { "2 ^ ^ 3", ErrorKind.ExpectedOperand, 5 },
+        { "3.", ErrorKind.UnknownCharacter, 2 },
+        { ".5", ErrorKind.UnknownCharacter, 1 },
     };
 
     /// <summary>Ambiguous mode: number of trees and the sorted list of their values.</summary>

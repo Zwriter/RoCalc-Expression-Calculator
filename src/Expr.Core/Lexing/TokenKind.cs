@@ -7,6 +7,9 @@ public enum TokenKind
     Minus,
     Star,
     Slash,
+
+    /// <summary>"^", power (bonus BX-02).</summary>
+    Caret,
     LParen,
     RParen,
 

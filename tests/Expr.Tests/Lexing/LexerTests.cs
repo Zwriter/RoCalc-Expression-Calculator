@@ -30,6 +30,7 @@ public class LexerTests
     [InlineData("-", TokenKind.Minus)]
     [InlineData("*", TokenKind.Star)]
     [InlineData("/", TokenKind.Slash)]
+    [InlineData("^", TokenKind.Caret)]
     [InlineData("(", TokenKind.LParen)]
     [InlineData(")", TokenKind.RParen)]
     public void EveryOperatorAndParenthesis_HasItsKind(string text, TokenKind kind)
@@ -83,7 +84,9 @@ public class LexerTests
     }
 
     [Theory]
-    [InlineData("2.5", 2, ".")]
+    [InlineData("3.", 2, ".")]
+    [InlineData(".5", 1, ".")]
+    [InlineData("1.2.3", 4, ".")]
     [InlineData("2 x", 3, "x")]
     [InlineData("٣", 1, "٣")]       // a non-ASCII digit is not a number
     [InlineData("1 + 😀", 5, "😀")] // a surrogate pair is reported whole
@@ -94,6 +97,15 @@ public class LexerTests
         error.Kind.ShouldBe(ErrorKind.UnknownCharacter);
         error.Position.ShouldBe(position);
         error.Found.ShouldBe(found);
+    }
+
+    [Theory]
+    [InlineData("3.5", "3.5")]
+    [InlineData("0.25+1", "0.25")]
+    [InlineData("10.0", "10.0")]
+    public void Decimals_AreOneNumberToken(string text, string number)
+    {
+        _lexer.Tokenize(text)[0].ShouldBe(new Token(TokenKind.Number, number, 1));
     }
 
     [Fact]

@@ -12,6 +12,7 @@ public static class TokenNames
         TokenKind.Minus => "MINUS",
         TokenKind.Star => "ORI",
         TokenKind.Slash => "ÎMPĂRȚIT",
+        TokenKind.Caret => "PUTERE",
         TokenKind.LParen => "PAR_DESCHISĂ",
         TokenKind.RParen => "PAR_ÎNCHISĂ",
         TokenKind.End => "SFÂRȘIT",

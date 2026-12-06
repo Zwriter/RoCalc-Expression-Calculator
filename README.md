@@ -22,8 +22,11 @@ dotnet test ExpressionCalculator.slnx
 ```
 E → E + T | E - T | T
 T → T * F | T / F | F
-F → ( E ) | n
+F → ( E ) | n | - F | ( E ) ^ F | n ^ F
 ```
+
+The last three `F` alternatives are the bonus: unary minus and a right-associative `^` (`2 ^ 3 ^ 2 = 512`).
+Numbers may have decimals (`3.5`).
 
 The parser is recursive-descent with one method per nonterminal. Left recursion is rewritten as a loop, but
 the tree it builds still follows the grammar above, so `8 - 3 - 2` groups as `(8 - 3) - 2`.

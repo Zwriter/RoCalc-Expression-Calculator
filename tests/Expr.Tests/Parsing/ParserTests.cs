@@ -42,10 +42,23 @@ public class ParserTests
     }
 
     [Theory]
+    [InlineData("2 ^ 3 ^ 2", "E(T(F(2 ^ F(3 ^ F(2)))))")]          // right-associative
+    [InlineData("-2 ^ 2", "E(T(F(- F(2 ^ F(2)))))")]                // unary minus outside the power
+    [InlineData("2 ^ -1", "E(T(F(2 ^ F(- F(1)))))")]
+    [InlineData("(1) ^ 2", "E(T(F(( E(T(F(1))) ) ^ F(2))))")]
+    [InlineData("2 - -3", "E(E(T(F(2))) - T(F(- F(3))))")]
+    public void BonusOperators_FollowTheGrammar(string text, string shape)
+    {
+        Shape(Parse(text)).ShouldBe(shape);
+    }
+
+    [Theory]
     [InlineData("2 +", ErrorKind.ExpectedOperand, 4, null, null)]
     [InlineData(") 2", ErrorKind.ExpectedOperand, 1, ")", null)]
     [InlineData("2 * * 3", ErrorKind.ExpectedOperand, 5, "*", null)]
     [InlineData("2 3", ErrorKind.ExpectedOperator, 3, "3", null)]
+    [InlineData("2 ^", ErrorKind.ExpectedOperand, 4, null, null)]
+    [InlineData("-", ErrorKind.ExpectedOperand, 2, null, null)]
     [InlineData("2 )", ErrorKind.ExpectedOperator, 3, ")", null)]
     [InlineData("(2 3)", ErrorKind.ExpectedOperator, 4, "3", null)]
     [InlineData("(2 + 3", ErrorKind.MissingClosingParen, 7, null, 1)]

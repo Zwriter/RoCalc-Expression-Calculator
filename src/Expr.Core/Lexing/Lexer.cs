@@ -40,18 +40,28 @@ public sealed class Lexer : ILexer
     private static Token ReadNumber(string text, ref int index)
     {
         var start = index;
-        while (index < text.Length && char.IsAsciiDigit(text[index]))
+        SkipDigits(text, ref index);
+        if (index + 1 < text.Length && text[index] == '.' && char.IsAsciiDigit(text[index + 1]))
         {
             index++;
+            SkipDigits(text, ref index);
         }
 
         var digits = text[start..index];
-        if (!decimal.TryParse(digits, NumberStyles.None, CultureInfo.InvariantCulture, out _))
+        if (!decimal.TryParse(digits, NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture, out _))
         {
             throw new ParseError(ErrorKind.Overflow, start + 1, digits);
         }
 
         return new Token(TokenKind.Number, digits, start + 1);
+    }
+
+    private static void SkipDigits(string text, ref int index)
+    {
+        while (index < text.Length && char.IsAsciiDigit(text[index]))
+        {
+            index++;
+        }
     }
 
     private static Token ReadSymbol(string text, int index)
@@ -62,6 +72,7 @@ public sealed class Lexer : ILexer
             '-' => TokenKind.Minus,
             '*' => TokenKind.Star,
             '/' => TokenKind.Slash,
+            '^' => TokenKind.Caret,
             '(' => TokenKind.LParen,
             ')' => TokenKind.RParen,
             _ => throw UnknownCharacter(text, index),

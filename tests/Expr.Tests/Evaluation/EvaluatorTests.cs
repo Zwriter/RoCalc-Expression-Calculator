@@ -80,6 +80,39 @@ public class EvaluatorTests
         error.Position.ShouldBeNull();
     }
 
+    [Theory]
+    [InlineData("2 ^ 0", "1")]
+    [InlineData("0 ^ 0", "1")]
+    [InlineData("10 ^ 28", "10000000000000000000000000000")]
+    [InlineData("1 ^ 99999999999999999999", "1")]      // squaring keeps a huge exponent fast
+    [InlineData("(0 - 1) ^ 3", "-1")]
+    [InlineData("2 ^ -2", "0.25")]
+    [InlineData("1.5 ^ 2", "2.25")]
+    public void Power_IsExact(string text, string expected)
+    {
+        _evaluator.Evaluate(Parse(text)).Value.ShouldBe(decimal.Parse(expected, System.Globalization.CultureInfo.InvariantCulture));
+    }
+
+    [Theory]
+    [InlineData("10 ^ 29")]
+    [InlineData("2 ^ 1000")]
+    [InlineData("0.5 ^ -1000")]
+    public void PowerTooLarge_IsAnOverflow(string text)
+    {
+        Should.Throw<ParseError>(() => _evaluator.Evaluate(Parse(text))).Kind.ShouldBe(ErrorKind.Overflow);
+    }
+
+    [Fact]
+    public void UnaryMinus_HasAValueButTheMinusLeafDoesNot()
+    {
+        var root = Parse("-3");
+        var result = _evaluator.Evaluate(root);
+
+        result.Value.ShouldBe(-3m);
+        SampleTrees.Leaves(root).First().Label.ShouldBe("-");
+        result.NodeValues.Keys.ShouldNotContain(SampleTrees.Leaves(root).First());
+    }
+
     private static ParseNode Parse(string text) => new Parser().Parse(new Lexer().Tokenize(text));
 
     private static ParseNode E(ParseNode child) => ParseNode.Nonterminal("E", child);
