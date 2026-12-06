@@ -11,19 +11,19 @@ using Shouldly;
 /// <summary>The pipeline glue, tested with fakes so it does not wait for A-01…A-03.</summary>
 public class ExpressionAnalyzerTests
 {
-    private static readonly IReadOnlyList<Token> SomeTokens = [new Token(TokenKind.End, "", 1)];
+    private static readonly IReadOnlyList<Token> _someTokens = [new Token(TokenKind.End, "", 1)];
 
     [Fact]
     public void Success_FillsEveryStage()
     {
         var tree = SampleTrees.TwoPlusThreeTimesFour();
         var result = new EvalResult(14m, new Dictionary<ParseNode, decimal>(), []);
-        var analyzer = new ExpressionAnalyzer(new FakeLexer(SomeTokens), new FakeParser(tree), new FakeEvaluator(result));
+        var analyzer = new ExpressionAnalyzer(new FakeLexer(_someTokens), new FakeParser(tree), new FakeEvaluator(result));
 
         var analysis = analyzer.Analyze("2 + 3 * 4");
 
         analysis.Succeeded.ShouldBeTrue();
-        analysis.Tokens.ShouldBeSameAs(SomeTokens);
+        analysis.Tokens.ShouldBeSameAs(_someTokens);
         analysis.Tree.ShouldBeSameAs(tree);
         analysis.Evaluation!.Value.ShouldBe(14m);
     }
@@ -47,7 +47,7 @@ public class ExpressionAnalyzerTests
     {
         var tree = SampleTrees.TwoPlusThreeTimesFour();
         var error = new ParseError(ErrorKind.DivisionByZero, 3);
-        var analyzer = new ExpressionAnalyzer(new FakeLexer(SomeTokens), new FakeParser(tree), new FakeEvaluator(error));
+        var analyzer = new ExpressionAnalyzer(new FakeLexer(_someTokens), new FakeParser(tree), new FakeEvaluator(error));
 
         var analysis = analyzer.Analyze("5 / 0");
 
