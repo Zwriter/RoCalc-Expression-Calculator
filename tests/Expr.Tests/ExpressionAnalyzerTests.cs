@@ -57,6 +57,51 @@ public class ExpressionAnalyzerTests
         analysis.Evaluation.ShouldBeNull();
     }
 
+    [Theory]
+    [InlineData("2 +")]
+    [InlineData("(2 + 3")]
+    [InlineData("2 3")]
+    public void RealPipeline_ParseError_KeepsTheTokens(string text)
+    {
+        var analysis = new ExpressionAnalyzer().Analyze(text);
+
+        analysis.Error.ShouldNotBeNull();
+        analysis.Tokens.ShouldNotBeNull();
+        analysis.Tokens[^1].Kind.ShouldBe(TokenKind.End);
+        analysis.Tree.ShouldBeNull();
+    }
+
+    [Fact]
+    public void RealPipeline_MissingParen_PointsBackAtTheOpenParen()
+    {
+        var error = new ExpressionAnalyzer().Analyze("1 + (2 + 3").Error!;
+
+        error.Kind.ShouldBe(ErrorKind.MissingClosingParen);
+        error.Position.ShouldBe(11);
+        error.RelatedPosition.ShouldBe(5);
+    }
+
+    [Fact]
+    public void RealPipeline_DivisionByZero_KeepsTokensAndTree()
+    {
+        var analysis = new ExpressionAnalyzer().Analyze("5 / 0");
+
+        analysis.Error!.Kind.ShouldBe(ErrorKind.DivisionByZero);
+        analysis.Tokens!.Count.ShouldBe(4);
+        analysis.Tree.ShouldNotBeNull();
+        analysis.Evaluation.ShouldBeNull();
+    }
+
+    [Fact]
+    public void RealPipeline_TooLong_KeepsTheTokens()
+    {
+        var text = "1" + string.Concat(Enumerable.Repeat("+1", Parser.MaxTokens / 2));
+        var analysis = new ExpressionAnalyzer().Analyze(text);
+
+        analysis.Error!.Kind.ShouldBe(ErrorKind.TooLong);
+        analysis.Tokens.ShouldNotBeNull();
+    }
+
     private sealed class FakeLexer(object outcome) : ILexer
     {
         public IReadOnlyList<Token> Tokenize(string text) =>

@@ -23,9 +23,7 @@ jobs:
       - run: dotnet test ExpressionCalculator.slnx --no-build --settings tests/Expr.Tests/coverage.runsettings --results-directory coverage
 
       # Constitution quality gate: line coverage of Expr.Core must stay at or above 70%.
-      # TODO(M2): remove continue-on-error once A-01…A-03 are merged; until then most of Core is stubs.
       - name: Check Expr.Core coverage
-        continue-on-error: true
         run: |
           rate=$(grep -o -m1 'line-rate="[0-9.]*"' coverage/*/coverage.cobertura.xml | head -1 | cut -d'"' -f2)
           echo "Expr.Core line coverage: $rate"
