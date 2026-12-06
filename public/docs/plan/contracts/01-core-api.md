@@ -33,6 +33,8 @@ So `8 - 3 - 2` gives `E(E(E(T) - T) - T)`.
 - `Label` = token text for leaves (`"2"`, `"+"`), symbol for nonterminals.
 - Build nodes only with `ParseNode.Nonterminal(symbol, children…)` and `ParseNode.Terminal(token)`.
 - The parser looks at one token at a time.
+- At most `Parser.MaxTokens = 500` tokens (not counting `End`), otherwise `TooLong`. This bounds the depth of
+  every tree, so the recursive code (parser, evaluator, derivation, layout) cannot overflow the stack.
 - The tree for `2 + 3 * 4` must equal `SampleTrees.TwoPlusThreeTimesFour()`.
 
 ## 4. Evaluation
@@ -68,6 +70,7 @@ So `8 - 3 - 2` gives `E(E(E(T) - T) - T)`.
 | `MissingClosingParen` | End position; `relatedPosition` = the "(" | Lipsește «)» pentru paranteza deschisă la poziția 1 |
 | `DivisionByZero` | the "/" | Împărțire la zero |
 | `Overflow` | the number, or null | Depășire: numărul este prea mare |
+| `TooLong` | null | Expresia este prea lungă: cel mult 500 de numere, operatori și paranteze |
 | `TooManyOperators` | null | Modul ambiguu acceptă cel mult 4 operatori |
 | `ParenthesesNotAllowed` | the "(" | Gramatica ambiguă nu conține paranteze |
 

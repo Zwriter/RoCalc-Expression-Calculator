@@ -14,6 +14,7 @@ public class ErrorMessagesTests
     [InlineData(ErrorKind.ExpectedOperator, 3, "3", null, "Poziția 3: aștept un operator, am găsit «3»")]
     [InlineData(ErrorKind.MissingClosingParen, 7, null, 1, "Lipsește «)» pentru paranteza deschisă la poziția 1")]
     [InlineData(ErrorKind.DivisionByZero, 3, null, null, "Împărțire la zero")]
+    [InlineData(ErrorKind.TooLong, null, null, null, "Expresia este prea lungă: cel mult 500 de numere, operatori și paranteze")]
     public void Format_MatchesTheSpecification(ErrorKind kind, int? position, string? found, int? related, string expected)
     {
         ErrorMessages.Format(kind, position, found, related).ShouldBe(expected);
