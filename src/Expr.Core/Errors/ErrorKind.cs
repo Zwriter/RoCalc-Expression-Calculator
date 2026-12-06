@@ -22,6 +22,12 @@ public enum ErrorKind
     /// <summary>A number or an intermediate result does not fit in <see cref="decimal"/>.</summary>
     Overflow,
 
+    /// <summary>"^" with an exponent that is not a whole number (bonus BX-02).</summary>
+    NonIntegerExponent,
+
+    /// <summary>More than <c>Parser.MaxTokens</c> tokens; bounds tree depth so recursion cannot overflow the stack.</summary>
+    TooLong,
+
     /// <summary>Ambiguous mode only: more than <c>AmbiguityEnumerator.MaxOperators</c> operators.</summary>
     TooManyOperators,
 

@@ -69,11 +69,10 @@ Errors (contract 01 §6; the expected positions are in `SpecCases.Invalid`):
 **Done when:** both fixtures match, `8 - 3 - 2` groups to the left, and every error has the right kind and position.
 Tell B and C in the team chat as soon as it is merged.
 
-> **Open question for the team: very deep input.** Thousands of `(` (or a very long `1+1+…`) make the
-> recursion (parser, evaluator, B's builders, layout) deep enough to overflow the stack. A stack overflow
-> crashes the app, and the constitution says it must not freeze on any input. Propose a limit, for example
-> a maximum nesting depth with a new `ErrorKind`. That is a contract change: open a PR that updates
-> contract 01 §6 and `ErrorMessages`, and get both B and C to approve it.
+> **Very deep input (resolved, approved by the team).** Thousands of `(`, or a very long `1+1+…`, would make
+> the recursion deep enough to overflow the stack and crash the app. The parser now refuses more than
+> `Parser.MaxTokens` (500) tokens with `TooLong` (contract 01 §3 and §6). Every tree is therefore at most
+> about 1,500 levels deep, which is safe for recursive code.
 
 ---
 
