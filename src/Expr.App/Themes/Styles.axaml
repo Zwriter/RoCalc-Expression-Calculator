@@ -1,0 +1,30 @@
+<!--
+  Tree brushes (contract 02, section 4) for the light and the dark theme. Key names are fixed by the contract;
+  their values alias the design tokens carried over from RoPlate (Themes/Tokens.axaml).
+  Nonterminal = Accent (filled), Terminal = Text (outlined), NodeCurrent = Accent, Value = Success, ErrorMark = Danger.
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceInclude Source="avares://Expr.App/Themes/Tokens.axaml" />
+  </ResourceDictionary.MergedDictionaries>
+
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <SolidColorBrush x:Key="Brush.Nonterminal" Color="{StaticResource Color.Umber.600}" />
+      <SolidColorBrush x:Key="Brush.Terminal" Color="{StaticResource Color.Ink.900}" />
+      <SolidColorBrush x:Key="Brush.NodeCurrent" Color="{StaticResource Color.Umber.600}" />
+      <SolidColorBrush x:Key="Brush.NodeValue" Color="{StaticResource Color.Olive.600}" />
+      <SolidColorBrush x:Key="Brush.ErrorMark" Color="{StaticResource Color.Oxblood.600}" />
+      <SolidColorBrush x:Key="Brush.TreeEdge" Color="{StaticResource Color.Paper.800}" />
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="Brush.Nonterminal" Color="{StaticResource Color.Caramel.300}" />
+      <SolidColorBrush x:Key="Brush.Terminal" Color="{StaticResource Color.Cream.400}" />
+      <SolidColorBrush x:Key="Brush.NodeCurrent" Color="{StaticResource Color.Caramel.300}" />
+      <SolidColorBrush x:Key="Brush.NodeValue" Color="{StaticResource Color.Olive.300}" />
+      <SolidColorBrush x:Key="Brush.ErrorMark" Color="{StaticResource Color.Oxblood.300}" />
+      <SolidColorBrush x:Key="Brush.TreeEdge" Color="{StaticResource Color.Cream.400}" />
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

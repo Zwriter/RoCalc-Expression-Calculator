@@ -1,0 +1,74 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Expr.App.ViewModels"
+             x:Class="Expr.App.Views.PocketCalculatorView"
+             x:DataType="vm:PocketCalculatorViewModel"
+             x:CompileBindings="True">
+
+    <UserControl.Styles>
+        <Style Selector="Grid.keys Button">
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="VerticalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FontFamily" Value="{DynamicResource Font.Mono}" />
+            <Setter Property="FontSize" Value="{DynamicResource FontSize.Title}" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- Owner: C (task C-07). Left: display + keys. Right: history. -->
+    <Grid ColumnDefinitions="360,*" ColumnSpacing="{DynamicResource Gap.Section}">
+        <StackPanel Grid.Column="0" Spacing="{DynamicResource Gap.Related}">
+            <TextBox Classes="mono" Text="{Binding Display}" FontSize="{DynamicResource FontSize.Plate}"
+                     HorizontalContentAlignment="Right" AutomationProperties.Name="Afișaj">
+                <TextBox.KeyBindings>
+                    <KeyBinding Gesture="Enter" Command="{Binding EvaluateCommand}" />
+                </TextBox.KeyBindings>
+            </TextBox>
+            <TextBlock Classes="field-error" Text="{Binding ErrorMessage}" IsVisible="{Binding ErrorMessage, Converter={x:Static ObjectConverters.IsNotNull}}" TextWrapping="Wrap" />
+
+            <Grid Classes="keys" ColumnDefinitions="*,*,*,*" RowDefinitions="56,56,56,56,56"
+                  ColumnSpacing="{DynamicResource Gap.Inline}" RowSpacing="{DynamicResource Gap.Inline}">
+                <Button Grid.Row="0" Grid.Column="0" Content="C" Command="{Binding ClearCommand}" />
+                <Button Grid.Row="0" Grid.Column="1" Content="(" Command="{Binding AppendCommand}" CommandParameter="(" />
+                <Button Grid.Row="0" Grid.Column="2" Content=")" Command="{Binding AppendCommand}" CommandParameter=")" />
+                <Button Grid.Row="0" Grid.Column="3" Content="/" Command="{Binding AppendCommand}" CommandParameter="/" />
+
+                <Button Grid.Row="1" Grid.Column="0" Content="7" Command="{Binding AppendCommand}" CommandParameter="7" />
+                <Button Grid.Row="1" Grid.Column="1" Content="8" Command="{Binding AppendCommand}" CommandParameter="8" />
+                <Button Grid.Row="1" Grid.Column="2" Content="9" Command="{Binding AppendCommand}" CommandParameter="9" />
+                <Button Grid.Row="1" Grid.Column="3" Content="*" Command="{Binding AppendCommand}" CommandParameter="*" />
+
+                <Button Grid.Row="2" Grid.Column="0" Content="4" Command="{Binding AppendCommand}" CommandParameter="4" />
+                <Button Grid.Row="2" Grid.Column="1" Content="5" Command="{Binding AppendCommand}" CommandParameter="5" />
+                <Button Grid.Row="2" Grid.Column="2" Content="6" Command="{Binding AppendCommand}" CommandParameter="6" />
+                <Button Grid.Row="2" Grid.Column="3" Content="-" Command="{Binding AppendCommand}" CommandParameter="-" />
+
+                <Button Grid.Row="3" Grid.Column="0" Content="1" Command="{Binding AppendCommand}" CommandParameter="1" />
+                <Button Grid.Row="3" Grid.Column="1" Content="2" Command="{Binding AppendCommand}" CommandParameter="2" />
+                <Button Grid.Row="3" Grid.Column="2" Content="3" Command="{Binding AppendCommand}" CommandParameter="3" />
+                <Button Grid.Row="3" Grid.Column="3" Content="+" Command="{Binding AppendCommand}" CommandParameter="+" />
+
+                <Button Grid.Row="4" Grid.Column="0" Content="⌫" Command="{Binding BackspaceCommand}" AutomationProperties.Name="Șterge" />
+                <Button Grid.Row="4" Grid.Column="1" Content="0" Command="{Binding AppendCommand}" CommandParameter="0" />
+                <Button Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="2" Classes="primary" Content="=" Command="{Binding EvaluateCommand}" />
+            </Grid>
+
+            <Button Content="Arată cum am calculat" IsEnabled="{Binding LastTree, Converter={x:Static ObjectConverters.IsNotNull}}" />
+        </StackPanel>
+
+        <StackPanel Grid.Column="1" Spacing="{DynamicResource Gap.Related}">
+            <TextBlock Classes="heading" Text="Istoric" />
+            <ItemsControl ItemsSource="{Binding History}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:HistoryEntry">
+                        <Button Classes="ghost" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                                Content="{Binding Display}"
+                                Command="{Binding $parent[ItemsControl].((vm:PocketCalculatorViewModel)DataContext).ReloadCommand}"
+                                CommandParameter="{Binding}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </Grid>
+</UserControl>

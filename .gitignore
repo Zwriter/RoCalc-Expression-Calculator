@@ -1,0 +1,10 @@
+.claude/
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+TestResults/
+coverage/
+desktop.ini

@@ -1,0 +1,21 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Expr.App.App"
+             RequestedThemeVariant="Default">
+    <!-- "Default" follows the system theme. "Dark" or "Light" force one. -->
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Tree brushes (contract 02); merges the design tokens (Themes/Tokens.axaml). -->
+                <ResourceInclude Source="avares://Expr.App/Themes/Styles.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+
+    <Application.Styles>
+        <FluentTheme />
+        <!-- Control styles from RoPlate's "Notebook · Old Paper" theme, after Fluent so they win. -->
+        <StyleInclude Source="avares://Expr.App/Themes/Controls.axaml" />
+    </Application.Styles>
+</Application>

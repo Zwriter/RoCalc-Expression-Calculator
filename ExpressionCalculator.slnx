@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Expr.App/Expr.App.csproj" />
+    <Project Path="src/Expr.Core/Expr.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Expr.Tests/Expr.Tests.csproj" />
+  </Folder>
+</Solution>

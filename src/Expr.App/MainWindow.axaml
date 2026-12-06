@@ -1,0 +1,24 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Expr.App.ViewModels"
+        xmlns:views="using:Expr.App.Views"
+        x:Class="Expr.App.MainWindow"
+        x:DataType="vm:MainViewModel"
+        x:CompileBindings="True"
+        Title="RoCalc"
+        Width="1100" Height="720" MinWidth="800" MinHeight="520">
+
+    <!-- Owner: C (task C-01). Two screens over the same Core: the teaching calculator and the pocket calculator. -->
+    <TabControl SelectedIndex="{Binding SelectedTabIndex}">
+        <TabItem Header="Calculator didactic">
+            <Border Classes="tab-body">
+                <views:ExplorerView DataContext="{Binding Explorer}" />
+            </Border>
+        </TabItem>
+        <TabItem Header="Calculator de buzunar">
+            <Border Classes="tab-body">
+                <views:PocketCalculatorView DataContext="{Binding Pocket}" />
+            </Border>
+        </TabItem>
+    </TabControl>
+</Window>

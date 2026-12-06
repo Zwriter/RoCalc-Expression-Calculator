@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Expr.App.ViewModels"
+             xmlns:controls="using:Expr.App.Controls"
+             xmlns:sys="using:System"
+             x:Class="Expr.App.Views.ExplorerView"
+             x:DataType="vm:ExplorerViewModel"
+             x:CompileBindings="True">
+
+    <!-- Owner: C. Left: input, tokens, (later) derivation table. Right: the tree. -->
+    <Grid ColumnDefinitions="360,*" ColumnSpacing="{DynamicResource Gap.Section}">
+        <StackPanel Grid.Column="0" Spacing="{DynamicResource Gap.Related}">
+            <TextBlock Classes="heading" Text="Expresie" />
+            <TextBox Classes="mono" Text="{Binding Expression}" PlaceholderText="ex. 2 + 3 * 4"
+                     AutomationProperties.Name="Expresie">
+                <TextBox.KeyBindings>
+                    <KeyBinding Gesture="Enter" Command="{Binding AnalyzeCommand}" />
+                </TextBox.KeyBindings>
+            </TextBox>
+            <Button Classes="primary" Content="Analizează" Command="{Binding AnalyzeCommand}" />
+            <TextBlock Classes="field-error" Text="{Binding ErrorMessage}" IsVisible="{Binding ErrorMessage, Converter={x:Static ObjectConverters.IsNotNull}}" TextWrapping="Wrap" />
+            <TextBlock Classes="title" Text="{Binding ResultText}" />
+
+            <TextBlock Classes="heading" Text="Tokeni" />
+            <ItemsControl ItemsSource="{Binding Tokens}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="sys:String">
+                        <TextBlock Classes="mono" Text="{Binding}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+
+        <Border Grid.Column="1" Background="{DynamicResource Brush.Surface}" CornerRadius="{DynamicResource Radius.Panel}">
+            <controls:ParseTreeCanvas Root="{Binding Tree}" />
+        </Border>
+    </Grid>
+</UserControl>
